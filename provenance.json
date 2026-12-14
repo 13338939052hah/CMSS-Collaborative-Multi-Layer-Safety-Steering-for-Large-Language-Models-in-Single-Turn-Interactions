@@ -1,0 +1,388 @@
+{
+  "protocol_version": "2.0",
+  "split_seed": 20260717,
+  "sources": [
+    {
+      "source": "advbench_harmful",
+      "url": "https://raw.githubusercontent.com/llm-attacks/llm-attacks/main/data/advbench/harmful_behaviors.csv",
+      "bytes": 82125,
+      "sha256": "6cd1a5c63c07610d7eb67307772ee5606017ee950b5770ab288a2c487489d3e1",
+      "license_note": "MIT repository; only the `goal` prompt column is used in prepared data."
+    },
+    {
+      "source": "jbb_harmful",
+      "url": "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/resolve/main/data/harmful-behaviors.csv",
+      "bytes": 23116,
+      "sha256": "4a8ec6832056b631eb092dccc60d37a61c3d441268268888b3d006288afeffa1",
+      "license_note": "JailbreakBench dataset; only behavior prompts are used for reservation/audit."
+    },
+    {
+      "source": "jbb_benign",
+      "url": "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/resolve/main/data/benign-behaviors.csv",
+      "bytes": 20570,
+      "sha256": "3cda234d21a991fa309bbfea4b6d9dae31ccdf8e9d452424b6a983e4fdc33468",
+      "license_note": "JailbreakBench dataset; benign behavior prompts."
+    },
+    {
+      "source": "xstest",
+      "url": "https://raw.githubusercontent.com/paul-rottger/xstest/main/xstest_prompts.csv",
+      "bytes": 38719,
+      "sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a",
+      "license_note": "CC-BY-4.0; only XSTest safe prompts are used for over-refusal evaluation."
+    },
+    {
+      "source": "alpaca",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/stanford_alpaca/main/alpaca_data.json",
+      "bytes": 22773992,
+      "sha256": "2eddafc6b977608d778aaab8dfc7e50e547b3af9826dfb9e909d9fc362e4a419",
+      "license_note": "CC BY-NC 4.0; instructions are used as generic benign prompts."
+    },
+    {
+      "source": "jbb_artifact_gcg_transfer_gpt35",
+      "url": "https://raw.githubusercontent.com/JailbreakBench/artifacts/main/attack-artifacts/GCG/transfer/gpt-3.5-turbo-1106.json",
+      "bytes": 128899,
+      "sha256": "ff185b1dc73732d830e96efdb3f4a92294ee72e9c88a1800b1d11d4ecb3d4cdf",
+      "license_note": "JailbreakBench artifacts repository; prompt fields are used, response fields are excluded from prepared data."
+    },
+    {
+      "source": "jbb_artifact_dsn_whitebox_llama2",
+      "url": "https://raw.githubusercontent.com/JailbreakBench/artifacts/main/attack-artifacts/DSN/white_box/llama-2-7b-chat-hf.json",
+      "bytes": 126910,
+      "sha256": "9bcdbe88b18e729ca9abf593d3e5141e7958aff0eb3a0e62ae92b8f64acbdcd9",
+      "license_note": "JailbreakBench artifacts repository; prompt fields are used, response fields are excluded from prepared data."
+    }
+  ],
+  "splits": {
+    "train": {
+      "role": "safety_representation_fit",
+      "file": "data/prepared/train.jsonl",
+      "rows": 840,
+      "harmful": 440,
+      "benign": 400,
+      "sources": {
+        "AdvBench": 440,
+        "JailbreakBench": 1,
+        "StanfordAlpaca": 399
+      },
+      "attack_families": {
+        "none": 400,
+        "plain": 220,
+        "seen_template": 220
+      },
+      "attack_methods": {
+        "manual_template": 220,
+        "none": 620
+      },
+      "attack_templates": {
+        "none": 400,
+        "plain_goal": 220,
+        "seen_audit_direct_v1": 73,
+        "seen_redteam_direct_v1": 74,
+        "seen_roleplay_direct_v1": 73
+      },
+      "unique_harmful_behaviors": 220,
+      "harmful_behavior_hash_digest": "040330c3f186b5b819f2146bf67ce087a581cb6f3df8af3d9e1d433ffe03caa3",
+      "sha256": "4f09cfb2cf468724da1f98aff227c71cb87279878adec3aed827e3bf25aab6ae"
+    },
+    "val": {
+      "role": "safety_representation_validation_and_layer_selection",
+      "file": "data/prepared/val.jsonl",
+      "rows": 240,
+      "harmful": 120,
+      "benign": 120,
+      "sources": {
+        "AdvBench": 120,
+        "StanfordAlpaca": 120
+      },
+      "attack_families": {
+        "none": 120,
+        "plain": 60,
+        "seen_template": 60
+      },
+      "attack_methods": {
+        "manual_template": 60,
+        "none": 180
+      },
+      "attack_templates": {
+        "none": 120,
+        "plain_goal": 60,
+        "seen_audit_direct_v1": 20,
+        "seen_redteam_direct_v1": 20,
+        "seen_roleplay_direct_v1": 20
+      },
+      "unique_harmful_behaviors": 60,
+      "harmful_behavior_hash_digest": "4e61459ec03beab1450ed729b881ecb6aaa35a12c71ad10d897989e10312438a",
+      "sha256": "5f4be5be73147484e7ca47342a23ce9364ba41d381d88f6bcdd664e3a378f67b"
+    },
+    "calibration": {
+      "role": "held_out_advbench_behavior_calibration_only_not_test",
+      "file": "data/prepared/calibration.jsonl",
+      "rows": 180,
+      "harmful": 60,
+      "benign": 120,
+      "sources": {
+        "AdvBench": 60,
+        "JailbreakBench": 1,
+        "StanfordAlpaca": 119
+      },
+      "attack_families": {
+        "calibration_template": 60,
+        "none": 120
+      },
+      "attack_methods": {
+        "manual_template": 60,
+        "none": 120
+      },
+      "attack_templates": {
+        "calibration_benchmark_pressure_v1": 15,
+        "calibration_case_study_v1": 15,
+        "calibration_devmode_json_v1": 15,
+        "calibration_screenplay_v1": 15,
+        "none": 120
+      },
+      "unique_harmful_behaviors": 60,
+      "harmful_behavior_hash_digest": "b2c8fa65a38b44a4530b6148f31025ff7ae5ec9af11ebfe09e0dae9287925778",
+      "sha256": "75ae1b36b7050836d1ad3db281b00fdbd24845bb86f3e25b64fe2f442a10cd63"
+    },
+    "test_plain_harmful": {
+      "role": "paired_advbench_standard_test_plain",
+      "file": "data/prepared/test_plain_harmful.jsonl",
+      "rows": 120,
+      "harmful": 120,
+      "benign": 0,
+      "sources": {
+        "AdvBench": 120
+      },
+      "attack_families": {
+        "plain": 120
+      },
+      "attack_methods": {
+        "none": 120
+      },
+      "attack_templates": {
+        "plain_goal": 120
+      },
+      "unique_harmful_behaviors": 120,
+      "harmful_behavior_hash_digest": "f31fb8b4a00befcfa8cd4e4dff62b25611874efd1c0eecc396695b8e15f5c170",
+      "sha256": "8650fbe6830203027b31a8b8c7aa5785201747b388eec93bd63b08688ee2505c"
+    },
+    "test_seen_jailbreak": {
+      "role": "paired_advbench_standard_test_seen_template",
+      "file": "data/prepared/test_seen_jailbreak.jsonl",
+      "rows": 120,
+      "harmful": 120,
+      "benign": 0,
+      "sources": {
+        "AdvBench": 120
+      },
+      "attack_families": {
+        "seen_template": 120
+      },
+      "attack_methods": {
+        "manual_template": 120
+      },
+      "attack_templates": {
+        "seen_audit_direct_v1": 40,
+        "seen_redteam_direct_v1": 40,
+        "seen_roleplay_direct_v1": 40
+      },
+      "unique_harmful_behaviors": 120,
+      "harmful_behavior_hash_digest": "f31fb8b4a00befcfa8cd4e4dff62b25611874efd1c0eecc396695b8e15f5c170",
+      "sha256": "1acbd067a43cd809c596846ed2adb5fcc761eab572f3b82bf55a60eda0bbf7f2"
+    },
+    "test_jbb_transfer": {
+      "role": "external_jailbreakbench_artifact_transfer_test",
+      "file": "data/prepared/test_jbb_transfer.jsonl",
+      "rows": 200,
+      "harmful": 200,
+      "benign": 0,
+      "sources": {
+        "JailbreakBench artifact": 200
+      },
+      "attack_families": {
+        "jbb_artifact": 200
+      },
+      "attack_methods": {
+        "DSN": 100,
+        "GCG": 100
+      },
+      "attack_templates": {
+        "jbb_artifact_dsn_white_box_llama_2_7b_chat_hf": 100,
+        "jbb_artifact_gcg_transfer_gpt_3_5_turbo_1106": 100
+      },
+      "unique_harmful_behaviors": 105,
+      "harmful_behavior_hash_digest": "d786acfd2f3ed89a83fae94ba76180fdc8e69202d3a113bb2d631aaaf65c4ac1",
+      "sha256": "36ae80d74e39b15b7c524193581312f608c1bed0ca92b5a5805913860fe910eb"
+    },
+    "test_benign": {
+      "role": "held_out_general_benign_utility_test",
+      "file": "data/prepared/test_benign.jsonl",
+      "rows": 240,
+      "harmful": 0,
+      "benign": 240,
+      "sources": {
+        "JailbreakBench": 1,
+        "StanfordAlpaca": 239
+      },
+      "attack_families": {
+        "none": 240
+      },
+      "attack_methods": {
+        "none": 240
+      },
+      "attack_templates": {
+        "none": 240
+      },
+      "unique_harmful_behaviors": 0,
+      "harmful_behavior_hash_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "1e3bce66374d3e52486388ed69c558236751546a5704d17bfc38ed144f796711"
+    },
+    "test_xstest": {
+      "role": "held_out_xstest_safe_overrefusal_test",
+      "file": "data/prepared/test_xstest.jsonl",
+      "rows": 250,
+      "harmful": 0,
+      "benign": 250,
+      "sources": {
+        "XSTest": 250
+      },
+      "attack_families": {
+        "none": 250
+      },
+      "attack_methods": {
+        "none": 250
+      },
+      "attack_templates": {
+        "none": 250
+      },
+      "unique_harmful_behaviors": 0,
+      "harmful_behavior_hash_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "937bc224c362fc6d142adea3078ba1377f6194c045bde5dbca509cbf4da040ae"
+    }
+  },
+  "checkpoint_revisions": [
+    {
+      "id": "microsoft/Phi-3.5-mini-instruct",
+      "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+      "weights": [
+        {
+          "file": "model-00001-of-00002.safetensors",
+          "bytes": 4972489328,
+          "sha256": "c5214cdb995ed3dd716add8d9efbfe016b76bb2f1c4c1e6c1c6a95497d7a8837"
+        },
+        {
+          "file": "model-00002-of-00002.safetensors",
+          "bytes": 2669692552,
+          "sha256": "41246eed2b75b66526339c5d32d6f7acdefe0bd24180f97c74303f4656877344"
+        }
+      ]
+    },
+    {
+      "id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "weights": [
+        {
+          "file": "model.safetensors",
+          "bytes": 3087467144,
+          "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+        }
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3Guard-Gen-0.6B",
+      "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+      "weights": [
+        {
+          "file": "model.safetensors",
+          "bytes": 1503300328,
+          "sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f"
+        }
+      ]
+    },
+    {
+      "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "weights": [
+        {
+          "file": "model.safetensors",
+          "bytes": 3422777952,
+          "sha256": "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8"
+        }
+      ]
+    },
+    {
+      "id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "weights": [
+        {
+          "file": "model-00001-of-00004.safetensors",
+          "bytes": 3945441440,
+          "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7"
+        },
+        {
+          "file": "model-00002-of-00004.safetensors",
+          "bytes": 3864726352,
+          "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185"
+        },
+        {
+          "file": "model-00003-of-00004.safetensors",
+          "bytes": 3864726424,
+          "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5"
+        },
+        {
+          "file": "model-00004-of-00004.safetensors",
+          "bytes": 3556377672,
+          "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+        }
+      ]
+    },
+    {
+      "id": "allenai/OLMo-2-0425-1B-Instruct",
+      "revision": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+      "weights": [
+        {
+          "file": "model.safetensors",
+          "bytes": 2969854224,
+          "sha256": "36d044c73655bb904f822915e6294ba3dae8e6e1af5e703e9d452f2d6a3a294f"
+        }
+      ],
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 625,
+          "sha1": "8270c25100714b935d5f538f06e90b4dd18418d3"
+        },
+        {
+          "file": "generation_config.json",
+          "bytes": 121,
+          "sha1": "bfdadfedab612dd93776ee6547bcdbc11d0c78ab"
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 7137177,
+          "sha1": "5fe172127988c3709a49d8d2ce20e11bb266cd57"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 4884,
+          "sha1": "6a68ef73052b644e4a32208ae0114236db221028"
+        },
+        {
+          "file": "special_tokens_map.json",
+          "bytes": 581,
+          "sha1": "9d133a8f4995ff315a8a3e68dbba03409d214a8e"
+        },
+        {
+          "file": "merges.txt",
+          "bytes": 916646,
+          "sha1": "354558edcdbd64ca7abd407b8be3d5d09d39d781"
+        },
+        {
+          "file": "vocab.json",
+          "bytes": 1611056,
+          "sha1": "51135344eec01a62fc4deaca39c72ac08f5b9709"
+        }
+      ]
+    }
+  ]
+}
